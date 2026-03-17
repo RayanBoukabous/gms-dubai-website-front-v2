@@ -100,14 +100,17 @@ export default function Navbar({ pathname }: NavbarProps) {
   }
 
   return (
-    <nav className="navbar" style={{
-      background: 'white',
-      position: 'sticky',
-      top: 0,
-      zIndex: 100,
-      boxShadow: '0 2px 20px rgba(13,27,62,0.12)',
-      borderBottom: '3px solid var(--red)',
-    }}>
+    <nav
+      className="navbar"
+      style={{
+        background: 'var(--navy-deep)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 100,
+        boxShadow: '0 2px 20px rgba(13,27,62,0.18)',
+        borderBottom: '3px solid var(--red)',
+      }}
+    >
       <div className="navbar-inner">
         <Link href="/" className="navbar-logo" onClick={closeMobile}>
           <Image
@@ -134,7 +137,8 @@ export default function Navbar({ pathname }: NavbarProps) {
                   className={isActive(pathname, item.href) ? 'nav-link active' : 'nav-link'}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 4, padding: '0 12px', height: 64,
-                    fontSize: 13, fontWeight: 600, color: isActive(pathname, item.href) ? 'var(--red)' : 'var(--navy)',
+                    fontSize: 13, fontWeight: 600,
+                    color: isActive(pathname, item.href) ? 'var(--red)' : 'white',
                     textDecoration: 'none', letterSpacing: '0.3px', fontFamily: "'DM Sans', sans-serif", whiteSpace: 'nowrap',
                   }}
                 >
@@ -145,7 +149,7 @@ export default function Navbar({ pathname }: NavbarProps) {
                   className={item.children?.some(c => isActive(pathname, c.href)) ? 'nav-link active' : 'nav-link'}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 4, padding: '0 12px', height: 64, fontSize: 13, fontWeight: 600,
-                    color: item.children?.some(c => isActive(pathname, c.href)) ? 'var(--red)' : 'var(--navy)',
+                    color: item.children?.some(c => isActive(pathname, c.href)) ? 'var(--red)' : 'white',
                     letterSpacing: '0.3px', fontFamily: "'DM Sans', sans-serif", whiteSpace: 'nowrap', cursor: 'default',
                   }}
                 >

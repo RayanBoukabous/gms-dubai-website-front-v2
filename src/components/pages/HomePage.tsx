@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { useModal } from '@/components/layout/AppShell'
 
 /** Parse stat value like "2,600+", "+6000", "98%", "40+" into number + suffix */
@@ -215,83 +216,58 @@ export default function HomePage() {
   return (
     <div>
       {/* HERO */}
-      <div className="hero">
-        <div className="hero-pattern" />
-        <div className="hero-content">
-          <div className="hero-text-block">
-            <div className="hero-badge">🎓 Est. 1982 — Over 40 Years of Excellence</div>
-            <h1>A Journey to<br /><em>Excellence</em><br />Starts Here</h1>
-            <p className="hero-sub">
-              Gulf Model School Dubai — nurturing 2,600+ young minds through CBSE and Kerala Board curricula,
-              with a new era of VR learning and AI education.
+      <div className="hero hero-split">
+        <div className="hero-left">
+          <div className="hero-left-rings" aria-hidden="true" />
+          <div className="hero-left-card">
+            <div className="hero-logo-frame">
+              <Image
+                src="/logo.jpg"
+                alt="Gulf Model School Dubai logo"
+                width={220}
+                height={220}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                priority
+              />
+            </div>
+            <div className="hero-left-name">Gulf Model School</div>
+            <div className="hero-left-city">DUBAI</div>
+            <div className="hero-left-divider" />
+          </div>
+        </div>
+
+        <div className="hero-right">
+          <div className="hero-right-inner">
+            <div className="hero-kicker">— ADMISSIONS OPEN · 2025 - 2026</div>
+            <h1 className="hero-title">
+              <span className="hero-title-red">A Journey</span>
+              <br />
+              <span className="hero-title-blue">to Excellence</span>
+              <br />
+              <span className="hero-title-black">in Dubai</span>
+            </h1>
+            <p className="hero-paragraph">
+              Gulf Model School offers CBSE and Kerala Board education from KG through Grade 12 — where academic rigour, Indian values, and forward-looking innovation come together in the heart of Dubai since 1982.
             </p>
-            <div className="hero-btns">
-              <button className="btn-primary" onClick={() => router.push('/admissions/enrolment')}>Apply for 2026–2027</button>
-              <button className="btn-secondary" onClick={() => router.push('/about')}>Discover GMS</button>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <div className="hero-video-wrap">
-              <video src="/videos/video.MP4" controls playsInline />
-            </div>
-          </div>
-
-          {/* Stats & innovation highlights inside hero (blue area), under text + video */}
-          <div className="hero-stats-strip">
-            <div className="hero-stat-grid">
-              {stats.map((stat) => (
-                <div key={stat.id} className="stat-card">
-                  <div className="num">
-                    <CountUpNum value={stat.value} />
-                  </div>
-                  <div className="label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="hero-highlights-row">
-              <div
-                style={{
-                  background: 'rgba(255,255,255,0.07)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 10,
-                  padding: '14px 18px',
-                  flex: 1,
-                  minWidth: 220,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                }}
-              >
-                <span style={{ fontSize: 24 }}>🥽</span>
-                <div>
-                  <div style={{ color: 'white', fontSize: 13, fontWeight: 700 }}>VR Classroom</div>
-                  <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>First in Dubai Private Schools</div>
-                </div>
-              </div>
-              <div
-                style={{
-                  background: 'rgba(255,255,255,0.07)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 10,
-                  padding: '14px 18px',
-                  flex: 1,
-                  minWidth: 220,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                }}
-              >
-                <span style={{ fontSize: 24 }}>🤖</span>
-                <div>
-                  <div style={{ color: 'white', fontSize: 13, fontWeight: 700 }}>AI Classroom Lab</div>
-                  <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>Python &amp; Machine Learning</div>
-                </div>
-              </div>
+            <div className="hero-btns hero-btns-light">
+              <button className="btn-primary" onClick={() => router.push('/admissions/enrolment')}>Apply Now</button>
+              <button className="btn-secondary btn-secondary-dark" onClick={() => router.push('/about')}>Learn More</button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Intro video section instead of numeric stats */}
+      <section className="home-video-section">
+        <div className="home-video-frame">
+          <video
+            src="/videos/video.mp4"
+            controls
+            playsInline
+            poster="/logo.jpg"
+          />
+        </div>
+      </section>
 
       {/* CURRICULA */}
       <section className="curricula-section">

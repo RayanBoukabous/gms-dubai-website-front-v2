@@ -828,7 +828,7 @@ export function AchievementsPage() {
         <h1>Achievements</h1>
         <p>Recognition, results and milestones</p>
       </div>
-      <section>
+      <section className="achievements-section">
         <div className="section-inner">
           <div className="achievements-grid">
             {list.map(a => (
